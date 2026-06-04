@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - التنبؤ الجيني</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        main { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+        #map { height: 400px; border-radius: 12px; border: 1px solid var(--border); }
+        .nav-btn { margin-left: .5rem; }
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-brand">🧬 منصة التنبؤ الجيني</div>
+    <div class="nav-links">
+        <a href="index.html">تحليل جديد</a>
+        <a href="dashboard.html" class="active">لوحة التحكم</a>
+    </div>
+</nav>
+<header>
+    <h1>لوحة التحكم — منصة التنبؤ الجيني</h1>
+</header>
+<main>
+
+    <!-- بطاقات الإحصاء السريع -->
+    <div class="stats-row" id="statsRow">
+        <div class="stat-card"><div class="num" id="totalCount">...</div><div class="lbl">إجمالي التحليلات</div></div>
+        <div class="stat-card" style="background:#28a745;"><div class="num" id="lowRiskCount">...</div><div class="lbl">خطر منخفض</div></div>
+        <div class="stat-card" style="background:#fd7e14;"><div class="num" id="medRiskCount">...</div><div class="lbl">خطر متوسط</div></div>
+        <div class="stat-card" style="background:#dc3545;"><div class="num" id="highRiskCount">...</div><div class="lbl">خطر مرتفع</div></div>
+    </div>
+
+    <!-- الرسوم البيانية -->
+    <div class="charts-grid">
+        <div class="chart-card">
+            <h3>توزيع مستوى الخطر الجيني</h3>
+            <canvas id="riskChart"></canvas>
+        </div>
+        <div class="chart-card">
+            <h3>خطر الثلاسيميا وفقر الدم المنجلي</h3>
+            <canvas id="diseaseChart"></canvas>
+        </div>
+        <div class="chart-card">
+            <h3>التوافق الجيني</h3>
+            <canvas id="compatibilityChart"></canvas>
+        </div>
+        <div class="chart-card">
+            <h3>الحالات حسب المنطقة</h3>
+            <canvas id="regionChart"></canvas>
+        </div>
+    </div>
+
+    <!-- الخريطة -->
+    <div class="chart-card" style="margin-bottom:2rem;">
+        <h3>خريطة انتشار الحالات حسب المناطق</h3>
+        <div id="map"></div>
+    </div>
+
+    <!-- جدول أحدث النتائج -->
+    <div class="table-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.8rem;">
+            <h3 style="margin:0;">أحدث نتائج التحليل</h3>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                <input type="text" id="searchInput" placeholder="🔍 بحث بالمنطقة أو فصيلة الدم..."
+                    style="padding:0.35rem 0.7rem;border:1px solid #ccc;border-radius:5px;font-size:0.88rem;width:220px;">
+                <select id="riskFilter" style="padding:0.35rem 0.6rem;border:1px solid #ccc;border-radius:5px;font-size:0.88rem;">
+                    <option value="">كل المستويات</option>
+                    <option value="منخفض">منخفض</option>
+                    <option value="متوسط">متوسط</option>
+                    <option value="مرتفع">مرتفع</option>
+                </select>
+                <button onclick="refreshTable()" style="padding:0.35rem 0.8rem;font-size:0.88rem;">تحديث</button>
+            </div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>التاريخ</th>
+                    <th>المنطقة</th>
+                    <th>الخطر الجيني</th>
+                    <th>الثلاسيميا</th>
+                    <th>فقر الدم المنجلي</th>
+                    <th>التوافق</th>
+                    <th>فصيلة الدم (أب/أم)</th>
+                </tr>
+            </thead>
+            <tbody id="resultsTable">
+                <tr><td colspan="8" class="loading">جاري التحميل...</td></tr>
+            </tbody>
+        </table>
+        <div id="tablePager" style="margin-top:0.8rem;font-size:0.88rem;color:#666;text-align:center;"></div>
+    </div>
+
+</main>
+
+<script>
+const API = 'backend/get_results.php';
+
+// إحداثيات المناطق السعودية
+const REGION_COORDS = {
+    'الرياض':         [24.7136, 46.6753],
+    'جدة':            [21.4858, 39.1925],
+    'مكة المكرمة':    [21.3891, 39.8579],
+    'المدينة المنورة': [24.5247, 39.5692],
+    'الدمام':         [26.4207, 50.0888],
+    'القصيم':         [26.3260, 43.9750],
+    'أبها':           [18.2164, 42.5053],
+    'تبوك':           [28.3838, 36.5550],
+    'حائل':           [27.5114, 41.7208],
+    'الجوف':          [29.7896, 39.3222],
+    'نجران':          [17.4917, 44.1322],
+    'جازان':          [16.8892, 42.5611],
+    'الباحة':         [20.0124, 41.4654],
+    'عسير':           [18.2160, 42.5048],
+};
+
+function riskBadge(risk) {
+    if (!risk) return '<span class="badge badge-low">غير محدد</span>';
+    if (risk.includes('مرتفع'))  return `<span class="badge badge-high">${risk}</span>`;
+    if (risk.includes('متوسط')) return `<span class="badge badge-medium">${risk}</span>`;
+    return `<span class="badge badge-low">${risk}</span>`;
+}
+
+async function loadStats() {
+    const res  = await fetch(API + '?type=stats');
+    const data = await res.json();
+
+    // الإجمالي
+    document.getElementById('totalCount').textContent = data.total ?? 0;
+
+    // عدد الخطر المنخفض / المتوسط / المرتفع
+    let low = 0, med = 0, high = 0;
+    (data.risk_counts || []).forEach(row => {
+        const r = row.genetic_risk || '';
+        if (r.includes('مرتفع'))  high += parseInt(row.count);
+        else if (r.includes('متوسط')) med += parseInt(row.count);
+        else                          low += parseInt(row.count);
+    });
+    document.getElementById('lowRiskCount').textContent  = low;
+    document.getElementById('medRiskCount').textContent  = med;
+    document.getElementById('highRiskCount').textContent = high;
+
+    // رسم الخطر الجيني
+    const riskLabels = (data.risk_counts || []).map(r => r.genetic_risk || 'غير محدد');
+    const riskData   = (data.risk_counts || []).map(r => parseInt(r.count));
+    new Chart(document.getElementById('riskChart'), {
+        type: 'doughnut',
+        data: {
+            labels: riskLabels,
+            datasets: [{ data: riskData, backgroundColor: ['#28a745','#fd7e14','#dc3545','#6c757d'] }]
+        },
+        options: { plugins: { legend: { position: 'bottom' } } }
+    });
+
+    // رسم الأمراض
+    const thaLabels = (data.thalassemia_counts || []).map(r => 'ثلاسيميا: ' + (r.thalassemia_risk || 'غير محدد'));
+    const thaData   = (data.thalassemia_counts || []).map(r => parseInt(r.count));
+    const sicLabels = (data.sickle_cell_counts || []).map(r => 'منجلي: '  + (r.sickle_cell_risk || 'غير محدد'));
+    const sicData   = (data.sickle_cell_counts || []).map(r => parseInt(r.count));
+    new Chart(document.getElementById('diseaseChart'), {
+        type: 'bar',
+        data: {
+            labels: [...thaLabels, ...sicLabels],
+            datasets: [{
+                label: 'عدد الحالات',
+                data: [...thaData, ...sicData],
+                backgroundColor: '#007bff'
+            }]
+        },
+        options: { indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true } } }
+    });
+
+    // رسم التوافق
+    const compLabels = (data.compatibility_counts || []).map(r => r.compatibility || 'غير محدد');
+    const compData   = (data.compatibility_counts || []).map(r => parseInt(r.count));
+    new Chart(document.getElementById('compatibilityChart'), {
+        type: 'pie',
+        data: {
+            labels: compLabels,
+            datasets: [{ data: compData, backgroundColor: ['#28a745','#17a2b8','#fd7e14','#dc3545'] }]
+        },
+        options: { plugins: { legend: { position: 'bottom' } } }
+    });
+
+    // رسم المناطق
+    const regLabels = (data.region_counts || []).map(r => r.region || 'غير محدد');
+    const regData   = (data.region_counts || []).map(r => parseInt(r.count));
+    new Chart(document.getElementById('regionChart'), {
+        type: 'bar',
+        data: {
+            labels: regLabels,
+            datasets: [{ label: 'عدد الحالات', data: regData, backgroundColor: '#e83e8c' }]
+        },
+        options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+    });
+
+    // الخريطة
+    const map = L.map('map').setView([24.0, 45.0], 5);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);
+    (data.region_counts || []).forEach(row => {
+        const coords = REGION_COORDS[row.region];
+        if (coords) {
+            L.circle(coords, { radius: Math.max(row.count * 15000, 30000), color: '#007bff', fillOpacity: 0.4 })
+                .addTo(map)
+                .bindPopup(`<b>${row.region}</b><br>عدد الحالات: ${row.count}`);
+            L.marker(coords).addTo(map).bindPopup(`<b>${row.region}</b>: ${row.count} حالة`);
+        }
+    });
+}
+
+let allRows = [];
+const PAGE_SIZE = 10;
+let currentPage = 1;
+
+async function loadTable() {
+    const res  = await fetch(API + '?type=all');
+    allRows = await res.json();
+    if (!Array.isArray(allRows)) allRows = [];
+    renderTable();
+}
+
+function refreshTable() { loadTable(); }
+
+function renderTable() {
+    const search = document.getElementById('searchInput').value.trim().toLowerCase();
+    const riskF  = document.getElementById('riskFilter').value;
+
+    let filtered = allRows.filter(r => {
+        const matchSearch = !search ||
+            (r.region || '').toLowerCase().includes(search) ||
+            (r.father_blood_type || '').toLowerCase().includes(search) ||
+            (r.mother_blood_type || '').toLowerCase().includes(search);
+        const matchRisk = !riskF || (r.genetic_risk || '').includes(riskF);
+        return matchSearch && matchRisk;
+    });
+
+    const total = filtered.length;
+    const pages = Math.ceil(total / PAGE_SIZE) || 1;
+    if (currentPage > pages) currentPage = 1;
+
+    const start = (currentPage - 1) * PAGE_SIZE;
+    const page  = filtered.slice(start, start + PAGE_SIZE);
+
+    const tbody = document.getElementById('resultsTable');
+    if (page.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#888;">لا توجد نتائج</td></tr>';
+        document.getElementById('tablePager').textContent = '';
+        return;
+    }
+
+    tbody.innerHTML = page.map((r, i) => `
+        <tr>
+            <td>${start + i + 1}</td>
+            <td>${(r.created_at || '').slice(0, 16)}</td>
+            <td>${r.region || '—'}</td>
+            <td>${riskBadge(r.genetic_risk)}</td>
+            <td style="font-size:0.8rem;">${r.thalassemia_risk || '—'}</td>
+            <td style="font-size:0.8rem;">${r.sickle_cell_risk || '—'}</td>
+            <td style="font-size:0.8rem;">${r.compatibility || '—'}</td>
+            <td>${r.father_blood_type || '?'} / ${r.mother_blood_type || '?'}</td>
+        </tr>
+    `).join('');
+
+    // ترقيم الصفحات
+    let pager = `صفحة ${currentPage} من ${pages} | إجمالي ${total} نتيجة &nbsp;&nbsp;`;
+    if (currentPage > 1) pager += `<a href="#" onclick="changePage(${currentPage-1});return false;">◀ السابق</a> &nbsp;`;
+    if (currentPage < pages) pager += `<a href="#" onclick="changePage(${currentPage+1});return false;">التالي ▶</a>`;
+    document.getElementById('tablePager').innerHTML = pager;
+}
+
+function changePage(p) { currentPage = p; renderTable(); }
+
+document.getElementById('searchInput').addEventListener('input', () => { currentPage = 1; renderTable(); });
+document.getElementById('riskFilter').addEventListener('change', () => { currentPage = 1; renderTable(); });
+
+loadStats();
+loadTable();
+</script>
+</body>
+</html>

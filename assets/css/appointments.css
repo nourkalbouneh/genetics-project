@@ -1,0 +1,362 @@
+/* ===========================================================
+   Appointments page — White / Black / Beige theme
+   =========================================================== */
+
+.appt-page {
+    padding: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ============ Stats row ============ */
+.appt-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.1rem;
+    margin-bottom: 1.5rem;
+}
+.appt-stats .stat-card {
+    background: var(--bg-alt, #fff);
+    border: 1px solid var(--border-soft, #d1dae9);
+    border-right: 5px solid var(--ink-900, #2a3e6a);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    transition: all .25s ease;
+    position: relative;
+    overflow: hidden;
+}
+.appt-stats .stat-card::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: 0;
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle at top right, rgba(139,92,246,.1) 0%, transparent 70%);
+    pointer-events: none;
+}
+.appt-stats .stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.appt-stats .stat-card.stat-total     { border-top-color: var(--ink-900, #2a3e6a); }
+.appt-stats .stat-card.stat-pending   { border-top-color: var(--warn, #b77a3a); }
+.appt-stats .stat-card.stat-confirmed { border-top-color: var(--good, #6b8756); }
+.appt-stats .stat-card.stat-completed { border-top-color: var(--beige-500, #7c3aed); }
+
+.appt-stats .stat-num {
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--ink-900, #2a3e6a);
+    font-feature-settings: "tnum";
+    letter-spacing: -0.02em;
+}
+.appt-stats .stat-label {
+    font-size: .85rem;
+    color: var(--ink-500, #8290b5);
+    font-weight: 600;
+    margin-top: .2rem;
+}
+
+/* ============ Toolbar ============ */
+.appt-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .8rem;
+    margin-bottom: 1.2rem;
+}
+
+.appt-tabs {
+    display: inline-flex;
+    background: var(--bg-alt, #fff);
+    border: 1px solid var(--border-soft, #d1dae9);
+    border-radius: 999px;
+    padding: .35rem;
+    flex-wrap: wrap;
+    gap: .15rem;
+    box-shadow: var(--shadow-sm);
+}
+.appt-tab {
+    background: transparent;
+    border: none;
+    padding: .55rem 1.1rem;
+    border-radius: 999px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: .85rem;
+    color: var(--ink-500, #6e6358);
+    cursor: pointer;
+    transition: background .25s, color .2s;
+}
+.appt-tab:hover { color: var(--ink-900, #2a3e6a); background: var(--beige-50, #f1e8d6); }
+.appt-tab.active {
+    background: var(--ink-900, #2a3e6a);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(42,62,106,.2);
+}
+
+.btn-new-appt {
+    background: var(--ink-900, #2a3e6a);
+    color: #fff;
+    border: none;
+    padding: .65rem 1.2rem;
+    border-radius: var(--radius, 12px);
+    font-weight: 700;
+    font-size: .9rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    box-shadow: var(--shadow-sm);
+}
+.btn-new-appt:hover { background: #000; transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn-rate { background: #f59e0b; color: #fff; border: none; padding: .4rem .85rem; border-radius: 8px; cursor: pointer; font-size: .82rem; font-weight: 700; font-family: inherit; transition: background .15s; }
+.btn-rate:hover { background: #d97706; }
+
+/* ============ Date range filter ============ */
+.appt-date-filter {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.2rem;
+    background: var(--bg-alt, #fff);
+    border: 1px solid var(--border-soft, #d1dae9);
+    border-radius: var(--radius-lg, 20px);
+    padding: .65rem 1.1rem;
+    box-shadow: var(--shadow-sm);
+}
+.appt-date-filter label {
+    font-size: .85rem;
+    color: var(--ink-500);
+    font-weight: 600;
+}
+.appt-date-filter input[type="date"] {
+    border: 1px solid var(--border-soft, #d1dae9);
+    border-radius: 10px;
+    padding: .35rem .7rem;
+    font-family: inherit;
+    font-size: .88rem;
+    color: var(--ink-900);
+    background: var(--bg-page, #f8f9fb);
+    outline: none;
+}
+.appt-date-filter input[type="date"]:focus { border-color: var(--accent, #7c3aed); }
+.btn-clear-dates {
+    background: none;
+    border: 1px solid var(--border-soft, #d1dae9);
+    border-radius: 999px;
+    padding: .3rem .8rem;
+    font-size: .82rem;
+    color: var(--ink-500);
+    cursor: pointer;
+    font-family: inherit;
+    transition: background .15s, color .15s;
+}
+.btn-clear-dates:hover { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+
+/* ============ Appointment list ============ */
+.appt-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.3rem;
+}
+
+.appt-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    background: var(--bg-alt, #fff);
+    border: 1px solid var(--border-soft, #d1dae9);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: all .25s ease;
+}
+.appt-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--beige-200, #c9badf);
+}
+
+/* مواعيد بحاجة لإجراء (pending للطبيب) — بدون shift في الحجم */
+.appt-card-attention {
+    border-color: var(--warn, #d49a52);
+    box-shadow: 0 0 0 3px rgba(167,139,250,.15), var(--shadow-sm);
+}
+.appt-card-attention:hover {
+    border-color: var(--warn, #d49a52);
+    box-shadow: 0 0 0 4px rgba(167,139,250,.22), var(--shadow-md);
+}
+
+/* شارة "جديد" — كيان داخل الهيدر الأعلى للبطاقة */
+.appt-ribbon {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 3;
+    background: linear-gradient(135deg, #d49a52, #b8783a);
+    color: #fff;
+    padding: .15rem .55rem;
+    border-radius: 999px;
+    font-size: .62rem;
+    font-weight: 800;
+    letter-spacing: .02em;
+    box-shadow: 0 3px 8px rgba(167,139,250,.35);
+    animation: ribbonFloat 2.5s ease-in-out infinite;
+    pointer-events: none;
+    white-space: nowrap;
+    line-height: 1.4;
+}
+/* إضافة مسافة علوية لجسم البطاقة عند وجود شارة لمنع التداخل */
+.appt-card-attention .appt-card-body { padding-top: 2rem; }
+@keyframes ribbonFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-2px); }
+}
+
+/* pulse مؤقت عند القدوم من إشعار — بدون تكبير يكسر الشبكة */
+.appt-card-pulse {
+    animation: apptAttention 1.4s ease-in-out 2;
+}
+@keyframes apptAttention {
+    0%, 100% {
+        box-shadow: 0 0 0 3px rgba(167,139,250,.15), var(--shadow-sm);
+    }
+    50% {
+        box-shadow: 0 0 0 8px rgba(167,139,250,.28), 0 10px 28px rgba(167,139,250,.3);
+    }
+}
+
+.appt-card-right {
+    background:
+        radial-gradient(circle at 50% 50%, rgba(139,92,246,.15) 0%, transparent 70%),
+        linear-gradient(135deg, #1a2847 0%, #4c2d85 100%);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.appt-card-right::after {
+    content: "";
+    position: absolute;
+    top: 10%;
+    bottom: 10%;
+    right: 0;
+    width: 2px;
+    background: linear-gradient(180deg, transparent, rgba(139,92,246,.3), transparent);
+}
+.appt-date-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.3rem .5rem;
+    text-align: center;
+}
+.appt-day {
+    font-size: 2.2rem;
+    font-weight: 900;
+    line-height: 1;
+    color: #fff;
+    font-feature-settings: "tnum";
+}
+.appt-month {
+    font-size: .75rem;
+    color: var(--beige-200, #ad93db);
+    text-transform: uppercase;
+    margin-top: .35rem;
+    letter-spacing: .1em;
+    font-weight: 700;
+}
+
+.appt-card-body { padding: 1.4rem 1.5rem; }
+
+.appt-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .6rem;
+    margin-bottom: .5rem;
+    flex-wrap: wrap;
+}
+
+.appt-status {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    padding: .28rem .8rem;
+    border-radius: 999px;
+    font-size: .78rem;
+    font-weight: 700;
+    border: 1px solid;
+}
+.appt-status.status-pending   { background: var(--warn-soft, #f5ebd1); color: var(--warn, #a07a2a); border-color: var(--warn, #a07a2a); }
+.appt-status.status-confirmed { background: var(--good-soft, #e7efde); color: var(--good, #5b7a4a); border-color: var(--good, #5b7a4a); }
+.appt-status.status-completed { background: var(--beige-50, #e0dbef); color: var(--ink-900, #2a3e6a); border-color: var(--border, #bccae0); }
+.appt-status.status-cancelled { background: var(--bad-soft, #f2dcd6); color: var(--bad, #8a3a2e); border-color: var(--bad, #8a3a2e); }
+
+.appt-time-badge {
+    background: var(--beige-100, #cabae8);
+    color: var(--ink-900, #2a3e6a);
+    padding: .3rem .8rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: .82rem;
+    font-feature-settings: "tnum";
+}
+
+.appt-card-info {
+    display: flex;
+    justify-content: space-between;
+    gap: .6rem;
+    margin-bottom: .5rem;
+    flex-wrap: wrap;
+}
+.appt-other { font-size: .9rem; color: var(--ink-700, #4b618c); }
+.appt-other strong { color: var(--ink-900, #2a3e6a); font-weight: 700; }
+.appt-full-date { font-size: .84rem; color: var(--ink-500, #8290b5); }
+
+.appt-reason {
+    background: var(--beige-50, #e0dbef);
+    border: 1px solid var(--border, #bccae0);
+    border-right: 3px solid var(--beige-400, #7c5cb8);
+    padding: .6rem .8rem;
+    border-radius: 10px;
+    font-size: .88rem;
+    color: var(--ink-700, #4b618c);
+    margin: .4rem 0 .6rem;
+    line-height: 1.5;
+}
+
+.appt-card-actions {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+}
+.appt-card-actions:empty { display: none; }
+
+/* ============ Empty state ============ */
+.appt-empty {
+    background: var(--bg-alt, #fff);
+    border: 1px dashed var(--border, #bccae0);
+    border-radius: var(--radius-lg, 18px);
+    padding: 3rem 1.5rem;
+    text-align: center;
+    color: var(--ink-500, #8290b5);
+}
+.appt-empty-icon {
+    font-size: 3rem;
+    margin-bottom: .5rem;
+    opacity: .55;
+}
+.appt-empty p { margin: 0; font-size: 1rem; }
+
+/* ============ Responsive ============ */
+@media (max-width: 560px) {
+    .appt-card { grid-template-columns: 72px 1fr; }
+    .appt-day { font-size: 1.5rem; }
+    .appt-card-top, .appt-card-info { flex-direction: column; align-items: flex-start; }
+    .appt-toolbar { flex-direction: column; align-items: stretch; }
+    .btn-new-appt { width: 100%; }
+}

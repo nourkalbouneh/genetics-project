@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find \"c:/Users/user\" -name \"*منصة*\" -o -name \"*genetic*\" -o -name \"*تنبؤ*\" 2>/dev/null | grep -i \"doc\\\\|pdf\\\\|word\" | head -20)",
+      "Read(//c/Users/user/**)",
+      "Bash(xargs grep -l \"وراثه\\\\|جيني\\\\|التنبؤ\")",
+      "Bash(powershell -Command ' *)",
+      "Bash(unzip -p \"التقرير_التفاهمي_منسّق \\(1\\).docx\" word/document.xml)",
+      "Bash(Select-Object Name, FullName)",
+      "Read(//c/xampp/htdocs/**)",
+      "Bash(curl -s http://localhost/وراثه/result.php?id=1)",
+      "PowerShell(& \"C:\\\\xampp\\\\apache\\\\bin\\\\httpd.exe\" -k start)",
+      "PowerShell(& \"C:\\\\xampp\\\\apache\\\\bin\\\\httpd.exe\")",
+      "Bash(curl -s http://localhost/وراثه/)",
+      "PowerShell(Get-Process -Name httpd -ErrorAction SilentlyContinue)",
+      "Bash(curl -s \"http://localhost/وراثه/result.php?id=1\")",
+      "Bash(curl -s \"http://127.0.0.1/وراثه/result.php?id=1\")",
+      "Bash(curl -v \"http://127.0.0.1/index.html\")",
+      "Bash(curl -s \"http://127.0.0.1/xampp/\")"
+    ]
+  }
+}

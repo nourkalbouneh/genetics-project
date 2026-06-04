@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Punnett Square - تحليل وراثي احترافي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Cairo", "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header-section {
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+            animation: slideDown 0.6s ease;
+        }
+
+        .header-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .header-section p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            margin-bottom: 2rem;
+            animation: slideUp 0.6s ease;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .card-title span {
+            font-size: 1.8rem;
+        }
+
+        /* Parents Info Section */
+        .parents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .parent-card {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            border-left: 4px solid #667eea;
+            padding: 1.5rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .parent-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.15);
+        }
+
+        .parent-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .parent-label {
+            font-size: 0.9rem;
+            color: #718096;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .parent-genotype {
+            font-size: 1.3rem;
+            font-family: "Monaco", "Courier New", monospace;
+            font-weight: 800;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .parent-status {
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            border: 1px solid #667eea;
+        }
+
+        /* Punnett Square */
+        .punnett-wrapper {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0;
+            perspective: 1000px;
+        }
+
+        .punnett-grid {
+            display: inline-grid;
+            grid-template-columns: 70px repeat(2, 110px);
+            grid-template-rows: 70px repeat(2, 110px);
+            gap: 0;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            border-radius: 12px;
+            overflow: hidden;
+            background: #f8f9fa;
+        }
+
+        .punnett-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+            font-family: "Monaco", monospace;
+            border: 1px solid #667eea;
+        }
+
+        .punnett-corner {
+            background: #f0f2f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .punnett-cell {
+            background: white;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .punnett-cell::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.3) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .punnett-cell:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.25);
+            z-index: 10;
+        }
+
+        .punnett-cell:hover::before {
+            opacity: 1;
+        }
+
+        .punnett-cell.healthy {
+            background: linear-gradient(135deg, #d4f5e9 0%, #c5e9df 100%);
+            border-color: #4caf50;
+        }
+
+        .punnett-cell.carrier {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffe8a3 100%);
+            border-color: #ffc107;
+        }
+
+        .punnett-cell.affected {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c9c8 100%);
+            border-color: #dc3545;
+        }
+
+        .cell-genotype {
+            font-family: "Monaco", monospace;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #1a202c;
+        }
+
+        .cell-status {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .cell-status.healthy { color: #2e7d32; }
+        .cell-status.carrier { color: #d97706; }
+        .cell-status.affected { color: #dc2626; }
+
+        /* Results Section */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .result-card.healthy {
+            border-color: #4caf50;
+        }
+
+        .result-card.healthy::before {
+            background: linear-gradient(90deg, #4caf50 0%, #45a049 100%);
+        }
+
+        .result-card.carrier {
+            border-color: #ffc107;
+        }
+
+        .result-card.carrier::before {
+            background: linear-gradient(90deg, #ffc107 0%, #ffb300 100%);
+        }
+
+        .result-card.affected {
+            border-color: #dc3545;
+        }
+
+        .result-card.affected::before {
+            background: linear-gradient(90deg, #dc3545 0%, #c82333 100%);
+        }
+
+        .result-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        }
+
+        .result-percentage {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .result-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .result-percentage.healthy { color: #2e7d32; }
+        .result-percentage.carrier { color: #d97706; }
+        .result-percentage.affected { color: #dc2626; }
+
+        /* Legend */
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .legend-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+        }
+
+        .legend-dot.healthy { background: #4caf50; }
+        .legend-dot.carrier { background: #ffc107; }
+        .legend-dot.affected { background: #dc3545; }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-section h1 {
+                font-size: 1.8rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            .punnett-grid {
+                grid-template-columns: 60px repeat(2, 90px);
+                grid-template-rows: 60px repeat(2, 90px);
+            }
+
+            .punnett-cell {
+                gap: 4px;
+                padding: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-section">
+            <h1>🧬 محلل الوراثة المتقدم</h1>
+            <p>تصور بصري احترافي لانتقال الصفات الوراثية</p>
+        </div>
+
+        <div class="card">
+            <div class="card-title">
+                <span>👨👩</span>
+                بيانات الوالدين
+            </div>
+
+            <div class="parents-grid">
+                <div class="parent-card">
+                    <div class="parent-emoji">👨</div>
+                    <div class="parent-label">الأب</div>
+                    <div class="parent-genotype">N / N</div>
+                    <div class="parent-status">سليم</div>
+                </div>
+                <div class="parent-card">
+                    <div class="parent-emoji">👩</div>
+                    <div class="parent-label">الأم</div>
+                    <div class="parent-genotype">N / N</div>
+                    <div class="parent-status">سليمة</div>
+                </div>
+            </div>
+
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-dot healthy"></div>
+                    سليم (Normal)
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot carrier"></div>
+                    ناقل (Carrier)
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot affected"></div>
+                    مصاب (Affected)
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">
+                <span>🔬</span>
+                مربع باننت (Punnett Square)
+            </div>
+
+            <p style="color: #718096; margin-bottom: 1.5rem; text-align: center; font-size: 0.95rem;">
+                كل خانة تمثل احتمالية وراثية بنسبة 25% من الأبناء
+            </p>
+
+            <div class="punnett-wrapper">
+                <div class="punnett-grid">
+                    <!-- Header Row -->
+                    <div class="punnett-corner">🧬</div>
+                    <div class="punnett-header">N</div>
+                    <div class="punnett-header">N</div>
+
+                    <!-- Row 1 -->
+                    <div class="punnett-header">N</div>
+                    <div class="punnett-cell healthy">
+                        <div class="cell-genotype">NN</div>
+                        <div class="cell-status healthy">🟢 سليم</div>
+                    </div>
+                    <div class="punnett-cell healthy">
+                        <div class="cell-genotype">NN</div>
+                        <div class="cell-status healthy">🟢 سليم</div>
+                    </div>
+
+                    <!-- Row 2 -->
+                    <div class="punnett-header">N</div>
+                    <div class="punnett-cell healthy">
+                        <div class="cell-genotype">NN</div>
+                        <div class="cell-status healthy">🟢 سليم</div>
+                    </div>
+                    <div class="punnett-cell healthy">
+                        <div class="cell-genotype">NN</div>
+                        <div class="cell-status healthy">🟢 سليم</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-grid">
+                <div class="result-card healthy">
+                    <div class="result-percentage healthy">100%</div>
+                    <div class="result-label">🟢 سليم</div>
+                </div>
+                <div class="result-card carrier">
+                    <div class="result-percentage carrier">0%</div>
+                    <div class="result-label">🟡 ناقل</div>
+                </div>
+                <div class="result-card affected">
+                    <div class="result-percentage affected">0%</div>
+                    <div class="result-label">🔴 مصاب</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="text-align: center; color: #718096;">
+            <p style="font-size: 0.9rem; line-height: 1.6;">
+                📚 <strong>ملاحظة تعليمية:</strong> يعتمد هذا التحليل على قوانين الوراثة المندلية.
+                كل والد يساهم بنصف جيناته للأبناء بشكل عشوائي.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,553 @@
+/* ===========================================================
+   Genetics Results — Premium Redesign
+   Modern healthcare layout, indigo/purple theme, proper RTL
+=========================================================== */
+
+/* ============ OVERALL COMPATIBILITY BADGE ============ */
+.compatibility-hero {
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  border-radius: 20px;
+  padding: 48px 32px;
+  text-align: center;
+  margin: 32px 0;
+  box-shadow: 0 12px 32px rgba(99, 102, 241, 0.2);
+  color: #fff;
+  animation: slideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+  direction: rtl;
+}
+
+.compatibility-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 8px;
+}
+
+.compatibility-value {
+  font-size: 3.5rem;
+  font-weight: 900;
+  margin: 8px 0;
+  letter-spacing: -0.02em;
+}
+
+.compatibility-status {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: 16px;
+  opacity: 0.95;
+}
+
+/* ============ DISEASE RISK CHIPS ============ */
+.disease-risk-section {
+  margin: 40px 0;
+}
+
+.disease-risk-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  margin-bottom: 16px;
+  text-align: right;
+  direction: rtl;
+}
+
+.disease-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  direction: rtl;
+  justify-content: flex-end;
+}
+
+.disease-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 2px solid;
+  height: 36px;
+  white-space: nowrap;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.disease-chip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.disease-chip.safe {
+  background: #d1fae5;
+  color: #059669;
+  border-color: #059669;
+}
+
+.disease-chip.warning {
+  background: #fef3c7;
+  color: #d97706;
+  border-color: #d97706;
+}
+
+.disease-chip.danger {
+  background: #fee2e2;
+  color: #dc2626;
+  border-color: #dc2626;
+}
+
+.disease-chip-icon {
+  font-size: 1rem;
+}
+
+/* ============ RISK INDICATOR DOTS ============ */
+.risk-indicator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  direction: rtl;
+  justify-content: flex-end;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.risk-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
+}
+
+.risk-dot.safe { background: #059669; }
+.risk-dot.warning { background: #d97706; }
+.risk-dot.danger { background: #dc2626; }
+
+/* ============ PARENT CARDS ============ */
+.parents-section {
+  margin: 48px 0;
+}
+
+.parents-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 24px;
+  text-align: right;
+  direction: rtl;
+  letter-spacing: -0.01em;
+}
+
+.parent-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+@media (max-width: 768px) {
+  .parent-cards {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+.parent-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 32px 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: right;
+  direction: rtl;
+}
+
+.parent-card:hover {
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.12);
+  border-color: #c7d2fe;
+  transform: translateY(-2px);
+}
+
+.parent-icon {
+  font-size: 2.8rem;
+  margin-bottom: 16px;
+}
+
+.parent-name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 24px;
+  letter-spacing: -0.01em;
+}
+
+.parent-field {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.parent-field-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.parent-field-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.genotype-box {
+  background: #f0f4ff;
+  border: 2px solid #c7d2fe;
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: #4f46e5;
+  font-family: 'Fira Code', monospace;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-align: center;
+  margin-top: 12px;
+}
+
+/* ============ DISEASE CHIPS LIST ============ */
+.disease-chips-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.disease-chip-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: #f8faff;
+  border: 2px solid;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  direction: rtl;
+  justify-content: flex-end;
+}
+
+.disease-chip-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+}
+
+.disease-chip-item.safe { border-color: #059669; background: #f0fdf4; }
+.disease-chip-item.warning { border-color: #d97706; background: #fffbeb; }
+.disease-chip-item.danger { border-color: #dc2626; background: #fef2f2; }
+
+.disease-chip-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.disease-chip-content {
+  flex: 1;
+  text-align: right;
+  direction: rtl;
+}
+
+.disease-chip-name {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.disease-chip-status {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+/* ============ PUNNETT SQUARE ============ */
+.punnett-section {
+  margin: 48px 0;
+  text-align: center;
+}
+
+.punnett-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.punnett-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.punnett-cell {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+  font-family: 'Fira Code', monospace;
+  border: 2px solid;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.punnett-cell:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.punnett-cell.header {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: #fff;
+  border-color: #4f46e5;
+  font-size: 1.1rem;
+}
+
+.punnett-cell.normal {
+  background: #d1fae5;
+  color: #059669;
+  border-color: #059669;
+}
+
+.punnett-cell.carrier {
+  background: #fef3c7;
+  color: #d97706;
+  border-color: #d97706;
+}
+
+.punnett-cell.affected {
+  background: #fee2e2;
+  color: #dc2626;
+  border-color: #dc2626;
+}
+
+/* ============ TRAITS/CHARACTERISTICS ============ */
+.traits-section {
+  margin: 48px 0;
+}
+
+.traits-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 24px;
+  text-align: right;
+  direction: rtl;
+}
+
+.traits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.trait-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.trait-card:hover {
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.12);
+  border-color: #c7d2fe;
+  transform: translateY(-2px);
+}
+
+.trait-icon {
+  width: 100%;
+  height: 100px;
+  background: #f0f4ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+}
+
+.trait-content {
+  padding: 20px 16px;
+  text-align: right;
+  direction: rtl;
+}
+
+.trait-name {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+
+.trait-info {
+  font-size: 0.85rem;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+/* ============ DARK MODE ============ */
+body.page-dark .compatibility-hero {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(79, 70, 229, 0.25));
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  color: rgba(167, 139, 250, 0.95);
+}
+
+body.page-dark .disease-chip {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(99, 102, 241, 0.3) !important;
+}
+
+body.page-dark .parent-card {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(99, 102, 241, 0.18);
+}
+
+body.page-dark .parent-name { color: #fff; }
+body.page-dark .parent-field-label { color: rgba(255, 255, 255, 0.6); }
+body.page-dark .parent-field-value { color: rgba(255, 255, 255, 0.88); }
+
+body.page-dark .genotype-box {
+  background: rgba(99, 102, 241, 0.12);
+  border-color: rgba(99, 102, 241, 0.25);
+  color: rgba(167, 139, 250, 0.95);
+}
+
+body.page-dark .punnett-cell {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(99, 102, 241, 0.3) !important;
+}
+
+body.page-dark .trait-card {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(99, 102, 241, 0.18);
+}
+
+body.page-dark .trait-icon { background: rgba(99, 102, 241, 0.12); }
+body.page-dark .trait-name { color: #fff; }
+body.page-dark .trait-info { color: rgba(255, 255, 255, 0.65); }
+
+/* ============ PARENT CARDS (Enhanced) ============ */
+.parents-section {
+  margin: 48px 0;
+}
+
+.parent-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: right;
+  direction: rtl;
+}
+
+.parent-card h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 24px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: -0.01em;
+}
+
+.parent-card:hover {
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.12);
+  border-color: #c7d2fe;
+  transform: translateY(-2px);
+}
+
+.parent-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid #f1f5f9;
+  gap: 16px;
+  direction: rtl;
+}
+
+.parent-row:last-child {
+  border-bottom: none;
+}
+
+.parent-row .lbl {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  flex: 0 0 auto;
+  text-align: right;
+}
+
+.parent-row .val {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+  flex: 1;
+  text-align: left;
+}
+
+/* Grid layout for side-by-side parent cards */
+.parents-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+@media (max-width: 768px) {
+  .parents-section {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+body.page-dark .parent-card {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(99, 102, 241, 0.18);
+}
+
+body.page-dark .parent-card h3 { color: #fff; }
+body.page-dark .parent-row { border-bottom-color: rgba(99, 102, 241, 0.1); }
+body.page-dark .parent-row .lbl { color: rgba(255, 255, 255, 0.6); }
+body.page-dark .parent-row .val { color: rgba(255, 255, 255, 0.88); }
+
+/* ============ SECTION SEPARATORS ============ */
+.parents-section { margin-top: 40px; margin-bottom: 40px; }
+.disease-risk-section { margin-top: 32px; margin-bottom: 32px; }
+
+/* Ensure Arabic text wraps cleanly */
+.ds-name, .parent-name, .trait-name { word-break: keep-all; }
+.ds-desc, .trait-info { word-break: break-word; }

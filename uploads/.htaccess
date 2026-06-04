@@ -1,0 +1,9 @@
+# Deny PHP/script execution in uploads
+<FilesMatch "\.(php|phtml|php3|php4|php5|phps|pl|py|jsp|asp|aspx|sh|cgi)$">
+    Require all denied
+</FilesMatch>
+
+# Allow images and common documents
+<FilesMatch "\.(jpg|jpeg|png|gif|webp|pdf|doc|docx|xls|xlsx|txt|csv|zip)$">
+    Require all granted
+</FilesMatch>

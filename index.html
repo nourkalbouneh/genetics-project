@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="0;url=welcome.php">
+    <title>منصة التنبؤ الصحي والجيني</title>
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-brand">🧬 منصة التنبؤ الجيني</div>
+    <div class="nav-links">
+        <a href="index.html" class="active">تحليل جديد</a>
+        <a href="dashboard.html">لوحة التحكم</a>
+    </div>
+</nav>
+
+<div class="hero-banner">
+    <h1>🧬 منصة التنبؤ الصحي والجيني للأبناء</h1>
+    <p>أدخل بيانات الوالدَين ودع النظام يحسب احتمالات الصفات الجينية ومخاطر الأمراض الوراثية</p>
+    <div class="hero-steps">
+        <div class="hero-step">1️⃣ بيانات الأب</div>
+        <div class="hero-step">2️⃣ بيانات الأم</div>
+        <div class="hero-step">3️⃣ بيانات إضافية</div>
+        <div class="hero-step">4️⃣ مراجعة وإرسال</div>
+    </div>
+</div>
+
+<main>
+    <div class="medical-disclaimer">
+        ⚕️ <strong>تنبيه طبي:</strong> النتائج المعروضة هي تقديرات إحصائية للإرشاد فقط، ولا تُغني عن استشارة طبيب متخصص في علم الوراثة.
+    </div>
+
+    <!-- مؤشر الخطوات -->
+    <div class="wizard-steps">
+        <div class="step-item active" id="stepBtn1" onclick="goToStep(1)">
+            <div class="step-num">1</div>
+            <span class="step-label">بيانات الأب</span>
+        </div>
+        <div class="step-item" id="stepBtn2" onclick="goToStep(2)">
+            <div class="step-num">2</div>
+            <span class="step-label">بيانات الأم</span>
+        </div>
+        <div class="step-item" id="stepBtn3" onclick="goToStep(3)">
+            <div class="step-num">3</div>
+            <span class="step-label">بيانات إضافية</span>
+        </div>
+        <div class="step-item" id="stepBtn4" onclick="goToStep(4)">
+            <div class="step-num">4</div>
+            <span class="step-label">مراجعة وإرسال</span>
+        </div>
+    </div>
+
+    <!-- شريط التقدم -->
+    <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressBar" style="width:25%"></div>
+    </div>
+
+    <form action="backend/process.php" method="POST" id="mainForm">
+
+        <!-- ====================================================
+             الخطوة 1: بيانات الأب
+        ==================================================== -->
+        <div class="wizard-panel active" id="step1">
+            <div class="form-section">
+                <h2>👨 بيانات الأب</h2>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="father_blood_type">فصيلة الدم <span style="color:red">*</span></label>
+                        <select id="father_blood_type" name="father_blood_type" required onchange="checkRhWarning()">
+                            <option value="">-- اختر --</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="father_eye_color">لون العيون</label>
+                        <select id="father_eye_color" name="father_eye_color">
+                            <option value="brown">بني</option>
+                            <option value="hazel">بندقي</option>
+                            <option value="green">أخضر</option>
+                            <option value="blue">أزرق</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="father_hair_color">لون الشعر</label>
+                        <select id="father_hair_color" name="father_hair_color">
+                            <option value="black">أسود</option>
+                            <option value="brown">بني</option>
+                            <option value="blonde">أشقر</option>
+                            <option value="red">أحمر</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row two">
+                    <div class="form-group">
+                        <label for="father_thalassemia">الثلاسيميا</label>
+                        <select id="father_thalassemia" name="father_thalassemia">
+                            <option value="normal">سليم</option>
+                            <option value="carrier">ناقل</option>
+                            <option value="affected">مصاب</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="father_sickle_cell">فقر الدم المنجلي</label>
+                        <select id="father_sickle_cell" name="father_sickle_cell">
+                            <option value="normal">سليم</option>
+                            <option value="carrier">ناقل</option>
+                            <option value="affected">مصاب</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row two">
+                    <div class="form-group">
+                        <label for="father_color_blindness">عمى الألوان <small style="color:#999;font-weight:400">(ذكر: سليم أو مصاب)</small></label>
+                        <select id="father_color_blindness" name="father_color_blindness">
+                            <option value="normal">سليم</option>
+                            <option value="affected">مصاب</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="father_hemophilia">الهيموفيليا (الناعور) <small style="color:#999;font-weight:400">(ذكر: سليم أو مصاب)</small></label>
+                        <select id="father_hemophilia" name="father_hemophilia">
+                            <option value="normal">سليم</option>
+                            <option value="affected">مصاب</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-btns">
+                <span></span>
+                <button type="button" class="btn-next" onclick="nextStep(1)">التالي: بيانات الأم ←</button>
+            </div>
+        </div>
+
+        <!-- ====================================================
+             الخطوة 2: بيانات الأم
+        ==================================================== -->
+        <div class="wizard-panel" id="step2">
+            <div class="form-section mother">
+                <h2>👩 بيانات الأم</h2>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="mother_blood_type">فصيلة الدم <span style="color:red">*</span></label>
+                        <select id="mother_blood_type" name="mother_blood_type" required onchange="checkRhWarning()">
+                            <option value="">-- اختر --</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mother_eye_color">لون العيون</label>
+                        <select id="mother_eye_color" name="mother_eye_color">
+                            <option value="brown">بني</option>
+                            <option value="hazel">بندقي</option>
+                            <option value="green">أخضر</option>
+                            <option value="blue">أزرق</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mother_hair_color">لون الشعر</label>
+                        <select id="mother_hair_color" name="mother_hair_color">
+                            <option value="black">أسود</option>
+                            <option value="brown">بني</option>
+                            <option value="blonde">أشقر</option>
+                            <option value="red">أحمر</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row two">
+                    <div class="form-group">
+                        <label for="mother_thalassemia">الثلاسيميا</label>
+                        <select id="mother_thalassemia" name="mother_thalassemia">
+                            <option value="normal">سليمة</option>
+                            <option value="carrier">ناقلة</option>
+                            <option value="affected">مصابة</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mother_sickle_cell">فقر الدم المنجلي</label>
+                        <select id="mother_sickle_cell" name="mother_sickle_cell">
+                            <option value="normal">سليمة</option>
+                            <option value="carrier">ناقلة</option>
+                            <option value="affected">مصابة</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row two">
+                    <div class="form-group">
+                        <label for="mother_color_blindness">عمى الألوان <small style="color:#999;font-weight:400">(أنثى: سليمة / ناقلة / مصابة)</small></label>
+                        <select id="mother_color_blindness" name="mother_color_blindness">
+                            <option value="normal">سليمة</option>
+                            <option value="carrier">ناقلة</option>
+                            <option value="affected">مصابة</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mother_hemophilia">الهيموفيليا (الناعور) <small style="color:#999;font-weight:400">(أنثى: سليمة / ناقلة / مصابة)</small></label>
+                        <select id="mother_hemophilia" name="mother_hemophilia">
+                            <option value="normal">سليمة</option>
+                            <option value="carrier">ناقلة</option>
+                            <option value="affected">مصابة</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- تحذير Rh -->
+                <div class="rh-notice danger" id="rhNotice">
+                    🚨 <strong>تنبيه:</strong> الأم سالبة Rh والأب موجب Rh — سيظهر في التقرير تحذير طبي مفصّل بشأن مرض الانحلال الدموي للوليد وضرورة حقنة Anti-D.
+                </div>
+            </div>
+
+            <div class="nav-btns">
+                <button type="button" class="btn-prev" onclick="prevStep(2)">← السابق</button>
+                <button type="button" class="btn-next" onclick="nextStep(2)">التالي: بيانات إضافية ←</button>
+            </div>
+        </div>
+
+        <!-- ====================================================
+             الخطوة 3: بيانات إضافية
+        ==================================================== -->
+        <div class="wizard-panel" id="step3">
+            <div class="form-section extra">
+                <h2>📍 بيانات إضافية</h2>
+
+                <div class="form-row two">
+                    <div class="form-group">
+                        <label for="region">الدولة</label>
+                        <select id="region" name="region">
+                            <option value="">-- اختر الدولة --</option>
+                            <option value="فلسطين">فلسطين</option>
+                            <option value="الأردن">الأردن</option>
+                            <option value="السعودية">السعودية</option>
+                            <option value="الإمارات">الإمارات</option>
+                            <option value="قطر">قطر</option>
+                            <option value="الكويت">الكويت</option>
+                            <option value="البحرين">البحرين</option>
+                            <option value="عُمان">عُمان</option>
+                            <option value="اليمن">اليمن</option>
+                            <option value="العراق">العراق</option>
+                            <option value="سوريا">سوريا</option>
+                            <option value="لبنان">لبنان</option>
+                            <option value="مصر">مصر</option>
+                            <option value="ليبيا">ليبيا</option>
+                            <option value="تونس">تونس</option>
+                            <option value="الجزائر">الجزائر</option>
+                            <option value="المغرب">المغرب</option>
+                            <option value="السودان">السودان</option>
+                            <option value="موريتانيا">موريتانيا</option>
+                            <option value="الصومال">الصومال</option>
+                            <option value="جيبوتي">جيبوتي</option>
+                            <option value="جزر القمر">جزر القمر</option>
+                            <option value="تركيا">تركيا</option>
+                            <option value="إيران">إيران</option>
+                            <option value="باكستان">باكستان</option>
+                            <option value="أخرى">أخرى</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="justify-content:flex-end;">
+                        <label>قرابة الزوجين</label>
+                        <label class="checkbox-group">
+                            <input type="checkbox" name="is_relatives" value="1" id="is_relatives">
+                            <span>الزوجان أقارب (ابن عم، ابن خال، إلخ)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="lifestyle">نمط الحياة <small style="color:#999;font-weight:400">(التغذية، النشاط البدني، التدخين، الأمراض المزمنة...)</small></label>
+                    <textarea id="lifestyle" name="lifestyle" rows="4"
+                        placeholder="مثال: نظام غذائي متوازن، ممارسة الرياضة 3 مرات أسبوعياً، لا تدخين، لا أمراض مزمنة..."></textarea>
+                </div>
+            </div>
+
+            <div class="nav-btns">
+                <button type="button" class="btn-prev" onclick="prevStep(3)">← السابق</button>
+                <button type="button" class="btn-next" onclick="nextStep(3)">التالي: مراجعة ←</button>
+            </div>
+        </div>
+
+        <!-- ====================================================
+             الخطوة 4: مراجعة وإرسال
+        ==================================================== -->
+        <div class="wizard-panel" id="step4">
+            <div class="form-section review">
+                <h2>📋 مراجعة البيانات قبل الإرسال</h2>
+
+                <table class="review-table">
+                    <tr><td colspan="2" class="review-section-title">👨 بيانات الأب</td></tr>
+                    <tr><th>فصيلة الدم</th><td id="rv_fbt">—</td></tr>
+                    <tr><th>لون العيون</th><td id="rv_feye">—</td></tr>
+                    <tr><th>لون الشعر</th><td id="rv_fhair">—</td></tr>
+                    <tr><th>الثلاسيميا</th><td id="rv_ftha">—</td></tr>
+                    <tr><th>فقر الدم المنجلي</th><td id="rv_fsic">—</td></tr>
+                    <tr><th>عمى الألوان</th><td id="rv_fcb">—</td></tr>
+                    <tr><th>الهيموفيليا</th><td id="rv_fhemo">—</td></tr>
+
+                    <tr><td colspan="2" class="review-section-title mother-color">👩 بيانات الأم</td></tr>
+                    <tr><th>فصيلة الدم</th><td id="rv_mbt">—</td></tr>
+                    <tr><th>لون العيون</th><td id="rv_meye">—</td></tr>
+                    <tr><th>لون الشعر</th><td id="rv_mhair">—</td></tr>
+                    <tr><th>الثلاسيميا</th><td id="rv_mtha">—</td></tr>
+                    <tr><th>فقر الدم المنجلي</th><td id="rv_msic">—</td></tr>
+                    <tr><th>عمى الألوان</th><td id="rv_mcb">—</td></tr>
+                    <tr><th>الهيموفيليا</th><td id="rv_mhemo">—</td></tr>
+
+                    <tr><td colspan="2" class="review-section-title extra-color">📍 بيانات إضافية</td></tr>
+                    <tr><th>المنطقة الجغرافية</th><td id="rv_region">—</td></tr>
+                    <tr><th>قرابة الزوجين</th><td id="rv_relatives">—</td></tr>
+                    <tr><th>نمط الحياة</th><td id="rv_lifestyle" style="max-width:300px;word-break:break-word;">—</td></tr>
+                </table>
+            </div>
+
+            <div class="nav-btns">
+                <button type="button" class="btn-prev" onclick="prevStep(4)">← السابق</button>
+                <button type="submit" class="btn-submit" id="submitBtn" onclick="return confirmSubmit()">
+                    🔬 تحليل البيانات الآن
+                </button>
+            </div>
+        </div>
+
+    </form>
+
+    <div style="text-align:center;margin-top:1.5rem;">
+        <a href="dashboard.html" class="btn-dashboard">📊 لوحة التحكم</a>
+    </div>
+</main>
+
+<script>
+// ============================================================
+// منطق Wizard متعدد الخطوات
+// ============================================================
+let currentStep = 1;
+const totalSteps = 4;
+
+// ترجمة القيم للعربية في المراجعة
+const translations = {
+    'normal':   'سليم / سليمة',
+    'carrier':  'ناقل / ناقلة',
+    'affected': 'مصاب / مصابة',
+    'brown':    'بني',
+    'hazel':    'بندقي',
+    'green':    'أخضر',
+    'blue':     'أزرق',
+    'black':    'أسود',
+    'blonde':   'أشقر',
+    'red':      'أحمر',
+    'A+':'A+','A-':'A-','B+':'B+','B-':'B-',
+    'AB+':'AB+','AB-':'AB-','O+':'O+','O-':'O-',
+};
+
+function tr(val) {
+    return translations[val] || val || '—';
+}
+
+function showStep(n) {
+    // إخفاء كل اللوحات
+    document.querySelectorAll('.wizard-panel').forEach(p => p.classList.remove('active'));
+    // تحديث مؤشر الخطوات
+    document.querySelectorAll('.step-item').forEach((s, i) => {
+        s.classList.remove('active', 'done');
+        if (i + 1 < n)  s.classList.add('done');
+        if (i + 1 === n) s.classList.add('active');
+    });
+    // إظهار اللوحة المطلوبة
+    document.getElementById('step' + n).classList.add('active');
+    currentStep = n;
+
+    // تحديث شريط التقدم
+    document.getElementById('progressBar').style.width = (n / totalSteps * 100) + '%';
+
+    // تحديث المراجعة عند الخطوة 4
+    if (n === 4) updateReview();
+
+    // تمرير لأعلى الصفحة
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goToStep(n) {
+    // السماح بالانتقال للخلف فقط
+    if (n < currentStep) showStep(n);
+}
+
+function nextStep(fromStep) {
+    if (!validateStep(fromStep)) return;
+    if (fromStep < totalSteps) showStep(fromStep + 1);
+}
+
+function prevStep(fromStep) {
+    if (fromStep > 1) showStep(fromStep - 1);
+}
+
+function validateStep(step) {
+    if (step === 1) {
+        const fbt = document.getElementById('father_blood_type').value;
+        if (!fbt) {
+            alert('يرجى اختيار فصيلة دم الأب.');
+            return false;
+        }
+    }
+    if (step === 2) {
+        const mbt = document.getElementById('mother_blood_type').value;
+        if (!mbt) {
+            alert('يرجى اختيار فصيلة دم الأم.');
+            return false;
+        }
+        // تحذير إذا كلا الوالدين ناقلَين أو مصابَين لنفس المرض
+        const fTha = document.getElementById('father_thalassemia').value;
+        const mTha = document.getElementById('mother_thalassemia').value;
+        const fSic = document.getElementById('father_sickle_cell').value;
+        const mSic = document.getElementById('mother_sickle_cell').value;
+        const warnings = [];
+        if ((fTha === 'carrier' || fTha === 'affected') && (mTha === 'carrier' || mTha === 'affected')) {
+            warnings.push('كلا الوالدَين لديهما علاقة بالثلاسيميا — خطر جيني مرتفع.');
+        }
+        if ((fSic === 'carrier' || fSic === 'affected') && (mSic === 'carrier' || mSic === 'affected')) {
+            warnings.push('كلا الوالدَين لديهما علاقة بفقر الدم المنجلي — خطر جيني مرتفع.');
+        }
+        if (warnings.length > 0) {
+            if (!confirm('⚠️ تحذير:\n' + warnings.join('\n') + '\n\nهل تريد المتابعة؟')) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
+// ============================================================
+// الكشف عن عدم توافق Rh وعرض تنبيه فوري
+// ============================================================
+function checkRhWarning() {
+    const fbt = document.getElementById('father_blood_type').value;
+    const mbt = document.getElementById('mother_blood_type').value;
+    const notice = document.getElementById('rhNotice');
+
+    if (!fbt || !mbt) { notice.style.display = 'none'; return; }
+
+    const fRhPos = fbt.endsWith('+');
+    const mRhNeg = mbt.endsWith('-');
+
+    if (mRhNeg && fRhPos) {
+        notice.style.display = 'block';
+    } else {
+        notice.style.display = 'none';
+    }
+}
+
+// ============================================================
+// تحديث جدول المراجعة في الخطوة 4
+// ============================================================
+function updateReview() {
+    const val = id => document.getElementById(id)?.value ?? '';
+    const chk = id => document.getElementById(id)?.checked;
+
+    document.getElementById('rv_fbt').textContent    = tr(val('father_blood_type'))      || '—';
+    document.getElementById('rv_feye').textContent   = tr(val('father_eye_color'))        || '—';
+    document.getElementById('rv_fhair').textContent  = tr(val('father_hair_color'))       || '—';
+    document.getElementById('rv_ftha').textContent   = tr(val('father_thalassemia'))      || '—';
+    document.getElementById('rv_fsic').textContent   = tr(val('father_sickle_cell'))      || '—';
+    document.getElementById('rv_fcb').textContent    = tr(val('father_color_blindness'))  || '—';
+    document.getElementById('rv_fhemo').textContent  = tr(val('father_hemophilia'))       || '—';
+
+    document.getElementById('rv_mbt').textContent    = tr(val('mother_blood_type'))       || '—';
+    document.getElementById('rv_meye').textContent   = tr(val('mother_eye_color'))        || '—';
+    document.getElementById('rv_mhair').textContent  = tr(val('mother_hair_color'))       || '—';
+    document.getElementById('rv_mtha').textContent   = tr(val('mother_thalassemia'))      || '—';
+    document.getElementById('rv_msic').textContent   = tr(val('mother_sickle_cell'))      || '—';
+    document.getElementById('rv_mcb').textContent    = tr(val('mother_color_blindness'))  || '—';
+    document.getElementById('rv_mhemo').textContent  = tr(val('mother_hemophilia'))       || '—';
+
+    const regionEl = document.getElementById('region');
+    const regionText = regionEl.options[regionEl.selectedIndex]?.text || '—';
+    document.getElementById('rv_region').textContent    = regionText !== '-- اختر المنطقة --' ? regionText : 'لم يُحدد';
+    document.getElementById('rv_relatives').textContent = chk('is_relatives') ? 'نعم — الزوجان أقارب' : 'لا';
+    const lifeText = val('lifestyle').trim();
+    document.getElementById('rv_lifestyle').textContent = lifeText || 'لم يُذكر';
+}
+
+// ============================================================
+// تأكيد الإرسال
+// ============================================================
+function confirmSubmit() {
+    const fbt = document.getElementById('father_blood_type').value;
+    const mbt = document.getElementById('mother_blood_type').value;
+    if (!fbt || !mbt) {
+        alert('يرجى العودة واختيار فصائل الدم.');
+        showStep(1);
+        return false;
+    }
+    // تأخير التعطيل حتى بعد إرسال الاستمارة
+    setTimeout(function() {
+        document.getElementById('submitBtn').textContent = 'جاري التحليل...';
+        document.getElementById('submitBtn').disabled = true;
+    }, 50);
+    return true;
+}
+
+// تهيئة
+showStep(1);
+</script>
+</body>
+</html>

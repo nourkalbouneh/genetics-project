@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(python --version)",
+      "PowerShell(python -c \"import docx; print\\('python-docx OK'\\)\" 2>&1)",
+      "Read(//c/xampp/htdocs/**)",
+      "PowerShell($env:PYTHONIOENCODING='utf-8'; cd \"c:\\\\xampp\\\\htdocs\\\\وراثه\"; python generate_report.py)",
+      "Bash(where pandoc *)",
+      "Bash(pandoc --version)",
+      "Bash(where python *)",
+      "Bash(Get-ChildItem \"c:\\\\xampp\\\\htdocs\\\\وراثه\" -Recurse)",
+      "Bash(Select-Object FullName, Extension)",
+      "Bash(Format-Table -AutoSize)",
+      "PowerShell(python -c \"import fitz; doc = fitz.open\\(r'c:\\\\xampp\\\\htdocs\\\\?????\\\\writing_Graduate_CISproject_Guid.pdf'\\); [print\\(f'=== Page {i+1} ===\\\\n{doc[i].get_text\\(\\)}'\\) for i in range\\(min\\(10, len\\(doc\\)\\)\\)]\")",
+      "PowerShell(python -c \"import pdfplumber; pdf = pdfplumber.open\\(r'c:\\\\xampp\\\\htdocs\\\\?????\\\\writing_Graduate_CISproject_Guid.pdf'\\); [print\\(f'=== Page {i+1} ===\\\\n{page.extract_text\\(\\)}'\\) for i, page in enumerate\\(pdf.pages[:10]\\)]\")",
+      "PowerShell(python -c \"import PyPDF2; pdf = PyPDF2.PdfReader\\(r'c:\\\\xampp\\\\htdocs\\\\?????\\\\writing_Graduate_CISproject_Guid.pdf'\\); [print\\(f'=== Page {i+1} ===\\\\n{pdf.pages[i].extract_text\\(\\)}'\\) for i in range\\(min\\(10, len\\(pdf.pages\\)\\)\\)]\")",
+      "PowerShell(python -c \"import sys; sys.stdout.reconfigure\\(encoding='utf-8'\\); import pkg_resources; pkgs = [p.project_name for p in pkg_resources.working_set]; pdf_pkgs = [p for p in pkgs if any\\(x in p.lower\\(\\) for x in ['pdf','fpdf','report','weasy','html2','docx','pil','pillow','cairo']\\)]; print\\('\\\\n'.join\\(sorted\\(pdf_pkgs\\)\\)\\)\")",
+      "Bash(Get-ChildItem -Path \"c:\\\\xampp\\\\htdocs\\\\وراثه\" -Recurse -Force)",
+      "Bash(Select-Object FullName)",
+      "Bash(Sort-Object FullName)",
+      "Bash(python -c \"import docx\")",
+      "Bash(python convert_to_docx.py)",
+      "Bash(dir \"c:\\\\xampp\\\\htdocs\\\\وراثه\\\\تقرير_مشروع_التخرج.docx\")",
+      "Bash(del \"c:\\\\xampp\\\\htdocs\\\\وراثه\\\\convert_to_docx.py\")",
+      "Bash(php migrate.php)",
+      "PowerShell(& \"C:\\\\xampp\\\\php\\\\php.exe\" \"C:\\\\xampp\\\\htdocs\\\\?????\\\\migrate.php\" 2>&1)"
+    ],
+    "additionalDirectories": [
+      "c:\\xampp\\htdocs\\?????"
+    ]
+  }
+}

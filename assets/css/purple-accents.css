@@ -1,0 +1,252 @@
+/* ===========================================================
+   Purple on White — Clean Professional Healthcare UI
+   White background + Indigo/Purple accents
+=========================================================== */
+
+/* ============ GLOBAL BACKGROUND — Pure White ============ */
+body {
+    background: #f8f9ff !important;
+    color: #1e1b4b !important;
+}
+
+.app-shell,
+.app-content {
+    background: #f8f9ff !important;
+}
+
+/* ============ TOPBAR — White clean ============ */
+.app-topbar {
+    background: #ffffff !important;
+    border-bottom: 1px solid #e0e7ff !important;
+    box-shadow: 0 1px 8px rgba(99,102,241,0.08) !important;
+}
+
+.app-topbar-title {
+    color: #1e1b4b !important;
+    font-weight: 800 !important;
+}
+
+.topbar-user-chip {
+    background: #eef2ff !important;
+    border-color: #c7d2fe !important;
+    color: #4f46e5 !important;
+    font-weight: 700 !important;
+}
+
+/* ============ HERO SECTION — Purple gradient ============ */
+.result-hero {
+    background:
+        radial-gradient(ellipse at 20% 30%, rgba(129,140,248,0.3) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 70%, rgba(99,102,241,0.2) 0%, transparent 60%),
+        linear-gradient(135deg, #312e81 0%, #4f46e5 60%, #6366f1 100%) !important;
+    color: #fff !important;
+    min-height: 130px;
+    padding: 2rem 2.5rem !important;
+    border-radius: 20px !important;
+    margin-bottom: 1.5rem !important;
+}
+
+.result-hero h1,
+.result-hero h2 {
+    color: #ffffff !important;
+    font-size: 1.75rem !important;
+    font-weight: 900 !important;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    margin-bottom: 0.5rem !important;
+}
+
+.result-hero .sub {
+    color: rgba(199,210,254,0.9) !important;
+    font-size: 0.95rem !important;
+}
+
+.risk-badge-hero {
+    background: rgba(255,255,255,0.18) !important;
+    border: 2px solid rgba(255,255,255,0.45) !important;
+    color: #ffffff !important;
+    font-weight: 800 !important;
+    font-size: 0.9rem !important;
+    padding: 0.55rem 1.3rem !important;
+    border-radius: 9999px !important;
+    backdrop-filter: blur(4px);
+    margin-top: 0.75rem !important;
+    display: inline-block !important;
+}
+
+/* ============ MAIN CONTENT AREA — White cards ============ */
+.app-main {
+    background: transparent !important;
+}
+
+/* Cards — white with subtle purple border */
+.card, .chart-card, .table-card, .info-card,
+.gauge-card, .punnett-card, .baby-card,
+.sim-card, .id-card-section, .rev-result-card {
+    background: #ffffff !important;
+    border: 1px solid #e0e7ff !important;
+    box-shadow: 0 2px 12px rgba(99,102,241,0.08) !important;
+}
+
+/* ============ RESULT TABS — Purple active ============ */
+.result-tabs {
+    background: #ffffff !important;
+    border: 1px solid #e0e7ff !important;
+    box-shadow: 0 2px 8px rgba(99,102,241,0.08) !important;
+}
+
+.result-tab {
+    color: #6b7280 !important;
+}
+
+.result-tab:hover:not(.active) {
+    background: #eef2ff !important;
+    color: #4f46e5 !important;
+}
+
+.result-tab.active {
+    background: #4f46e5 !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(79,70,229,0.3) !important;
+}
+
+/* ============ DISCLAIMER BAR ============ */
+.disclaimer-bar, .medical-disclaimer {
+    background: linear-gradient(135deg, #fefce8, #fef9c3) !important;
+    border-right: 4px solid #f59e0b !important;
+    color: #78350f !important;
+}
+
+/* ============ ACTION BUTTONS ============ */
+.btn-action.btn-blue   { background: #1e1b4b !important; color: #fff !important; }
+.btn-action.btn-purple { background: #4f46e5 !important; color: #fff !important; border-color: #4f46e5 !important; }
+.btn-action.btn-teal   { background: #0f766e !important; color: #fff !important; }
+.btn-action.btn-orange { background: #d97706 !important; color: #fff !important; }
+.btn-action.btn-share  { background: #059669 !important; color: #fff !important; }
+.btn-action.btn-gray {
+    background: #f1f5f9 !important;
+    color: #374151 !important;
+    border: 1px solid #e2e8f0 !important;
+}
+.btn-action.btn-gray:hover { background: #e0e7ff !important; color: #4f46e5 !important; }
+
+/* ============ GAUGE CARD ============ */
+.gauge-score-badge {
+    background: #ffffff !important;
+    border: 2px solid #c7d2fe !important;
+    box-shadow: 0 4px 16px rgba(99,102,241,0.15) !important;
+}
+.gauge-score-num  { color: #4f46e5 !important; }
+.gauge-score-label { color: #1e1b4b !important; }
+
+/* ============ PUNNETT TABS ============ */
+.ptab {
+    border-color: #e0e7ff !important;
+    color: #6b7280 !important;
+    background: #fff !important;
+}
+.ptab:hover:not(.active) { border-color: #818cf8 !important; color: #4f46e5 !important; }
+.ptab.active { background: #4f46e5 !important; border-color: #4f46e5 !important; color: #fff !important; }
+
+/* ============ PUNNETT CARD ============ */
+.punnett-card { border-right: 4px solid #4f46e5 !important; }
+.punnett-header { background: #eef2ff !important; border-bottom: 1px solid #c7d2fe !important; }
+.punnett-title { color: #1e1b4b !important; }
+.punnett-sub   { color: #6b7280 !important; }
+
+/* ============ DISEASE ROWS ============ */
+.diseases-simple {
+    background: #ffffff !important;
+    border: 1px solid #e0e7ff !important;
+}
+.ds-header {
+    background: #eef2ff !important;
+    border-bottom: 1px solid #c7d2fe !important;
+}
+.ds-header h3 { color: #1e1b4b !important; }
+.ds-header p  { color: #6b7280 !important; }
+
+.ds-row {
+    background: #fafbff !important;
+    padding: 16px 20px !important;
+    margin: 0 !important;
+    border-bottom: 1px solid #f0f4ff !important;
+    transition: background 0.2s ease !important;
+}
+.ds-row:hover { background: #eef2ff !important; }
+.ds-name { color: #1e1b4b !important; font-weight: 700 !important; }
+.ds-desc { color: #64748b !important; font-size: 0.88rem !important; margin-top: 3px !important; }
+
+/* ============ COMPATIBILITY HERO ============ */
+.compatibility-hero {
+    background: linear-gradient(135deg, #4f46e5 0%, #6366f1 50%, #818cf8 100%) !important;
+    box-shadow: 0 12px 32px rgba(79,70,229,0.25) !important;
+    border: none !important;
+    border-radius: 20px !important;
+    margin: 2rem 0 !important;
+    animation: none !important;
+}
+
+/* ============ PARENT CARDS ============ */
+.parent-card {
+    background: #ffffff !important;
+    border: 1px solid #e0e7ff !important;
+    box-shadow: 0 2px 12px rgba(99,102,241,0.08) !important;
+}
+.parent-card:hover {
+    border-color: #818cf8 !important;
+    box-shadow: 0 8px 24px rgba(99,102,241,0.15) !important;
+}
+.parent-card h3 {
+    color: #1e1b4b !important;
+    border-bottom: 2px solid #e0e7ff !important;
+    padding-bottom: 12px !important;
+    margin-bottom: 20px !important;
+}
+.parent-row { border-bottom: 1px solid #f0f4ff !important; }
+.parent-row .lbl { color: #6b7280 !important; }
+.parent-row .val { color: #1e1b4b !important; }
+
+/* ============ STAT CARDS ============ */
+.stat-card, .sum-box {
+    background: #ffffff !important;
+    border: 1px solid #e0e7ff !important;
+}
+.stat-card::before, .sum-box::before {
+    background: linear-gradient(90deg, #4f46e5, #818cf8) !important;
+}
+.stat-card .num, .sum-num { color: #1e1b4b !important; }
+.stat-card .lbl, .sum-lbl { color: #6b7280 !important; }
+
+/* ============ ID CARD ============ */
+.id-card {
+    background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%) !important;
+    border: 2px solid #c7d2fe !important;
+}
+.id-card-lbl { color: #6b7280 !important; }
+.id-card-val { color: #1e1b4b !important; }
+
+/* ============ BABY CARD ============ */
+.baby-card {
+    background: #ffffff !important;
+    border: 1px solid #e0e7ff !important;
+}
+.baby-card-title  { color: #1e1b4b !important; }
+.baby-card-subtitle { color: #6b7280 !important; }
+
+/* ============ INFO BOXES ============ */
+.role-notice, .rh-notice {
+    background: #fef9c3 !important;
+    border-color: #fde047 !important;
+    color: #78350f !important;
+}
+
+/* ============ FOCUS STATES ============ */
+input:focus, textarea:focus, select:focus {
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 3px rgba(99,102,241,0.12) !important;
+}
+
+/* ============ SCROLLBAR ============ */
+::-webkit-scrollbar-thumb { background: #c7d2fe !important; }
+::-webkit-scrollbar-thumb:hover { background: #818cf8 !important; }
+::-webkit-scrollbar-track { background: #f0f4ff !important; }
